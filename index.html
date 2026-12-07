@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio of Micko James Amolo — 20-year-old IT Student, Digital Artist, and Graphic Designer from Digos City, Davao del Sur. Street-punk zine aesthetics with high-energy animated interactions.">
+    <meta name="keywords"
+        content="Micko James Amolo, Portfolio, IT Student, Digital Artist, Graphic Design, C#, Laravel, DSSC, Digos City, Street Art, Punk, Neo-brutalism">
+    <meta name="author" content="Micko James Amolo">
+    <title>Micko James Amolo | IT Student & Digital Artist</title>
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Punk Fonts: Bebas Neue + Bangers + Barlow Condensed + Inter + JetBrains Mono + Syne -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Ambient Glowing Comic Spotlights -->
+    <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-3" aria-hidden="true"></div>
+
+    <!-- Site Header & Navigation -->
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a href="#top" class="brand-logo" aria-label="Micko James Amolo Home">
+                <div class="logo-badge">M</div>
+                <div class="brand-info">
+                    <span class="brand-name">MICKO</span>
+                    <span class="brand-status">
+                        <span class="status-dot"></span> OPEN FOR COMMISSIONS
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="main-nav" aria-label="Main Navigation">
+                <ul class="nav-links">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#multimedia" class="nav-link">Reel</a></li>
+                    <li><a href="#schedule" class="nav-link">Schedule</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Header Action Controls -->
+            <div class="header-actions">
+                <button class="audio-toggle-btn" aria-label="Toggle Background Soundtrack" title="Play Soundtrack">
+                    🎵
+                </button>
+                <button class="theme-toggle-btn" aria-label="Toggle Color Theme" title="Toggle Theme">
+                    💡
+                </button>
+                <button type="button" class="owner-login-nav-btn" id="ownerLoginTrigger" aria-label="Owner Studio Login" title="Owner Studio (Ctrl+Shift+M)">
+                    🔒
+                </button>
+                <button class="menu-toggle-btn" aria-label="Open Mobile Menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-overlay" aria-hidden="true"></div>
+    <aside class="mobile-nav-drawer" aria-label="Mobile Navigation Drawer">
+        <div>
+            <div class="mobile-drawer-header">
+                <div class="brand-logo">
+                    <div class="logo-badge">M</div>
+                    <span class="brand-name">MICKO</span>
+                </div>
+                <button class="mobile-drawer-close" aria-label="Close Mobile Menu">✕</button>
+            </div>
+            <ul class="mobile-nav-links">
+                <li><a href="#about" class="mobile-nav-link"><span>👤</span> About Me</a></li>
+                <li><a href="#skills" class="mobile-nav-link"><span>⚡</span> Skills Matrix</a></li>
+                <li><a href="#experience" class="mobile-nav-link"><span>🏛️</span> Organizations</a></li>
+                <li><a href="#projects" class="mobile-nav-link"><span>💻</span> Projects</a></li>
+                <li><a href="#portfolio" class="mobile-nav-link"><span>🎨</span> Creative Works</a></li>
+                <li><a href="#multimedia" class="mobile-nav-link"><span>🎬</span> Video Reel</a></li>
+                <li><a href="#schedule" class="mobile-nav-link"><span>📅</span> Schedule</a></li>
+                <li><a href="#contact" class="mobile-nav-link"><span>📬</span> Contact</a></li>
+            </ul>
+        </div>
+        <div class="mobile-drawer-footer">
+            <button class="btn btn-primary open-resume-btn" style="width: 100%;">📄 View Interactive Resume</button>
+        </div>
+    </aside>
+
+    <!-- Floating Spotify Playlist Widget -->
+    <aside class="floating-audio-widget is-cd-mode" id="spotifyAudioWidget" data-spotify-url="https://open.spotify.com/playlist/599zvSsDv0PDidJbcOVVPk?si=78f914bbbc364e54" aria-label="Floating Spotify Playlist Player">
+        <div class="spotify-drawer is-minimized" id="spotifyDrawer">
+            <div class="spotify-drawer-tape" aria-hidden="true"></div>
+            <div class="spotify-drawer-header">
+                <span class="spotify-drawer-title">🎧 MICKO'S SPOTIFY // VIBE</span>
+                <div class="spotify-drawer-actions">
+                    <button type="button" class="spotify-ctrl-btn" id="spotifyShuffleBtn" title="Shuffle (opens Spotify app for full shuffle)" aria-label="Shuffle">🔀</button>
+                    <button type="button" class="spotify-ctrl-btn" id="spotifyLoopBtn" title="Toggle Loop Current Track" aria-label="Toggle Loop">🔁</button>
+                    <button type="button" class="spotify-notes-toggle active" id="spotifyNotesToggle" title="Toggle Floating Music Notes" aria-label="Toggle Floating Music Notes">♪</button>
+                    <a href="https://open.spotify.com/playlist/599zvSsDv0PDidJbcOVVPk" target="_blank" rel="noopener noreferrer" class="spotify-ext-link" id="spotifyExternalLink" title="Open in Spotify">↗</a>
+                    <button type="button" class="spotify-drawer-close" id="spotifyDrawerClose" aria-label="Minimize Spotify Player" title="Minimize (keeps music playing)">—</button>
+                </div>
+            </div>
+            <div class="spotify-embed-body" id="spotifyEmbedBody"></div>
+        </div>
+
+        <div class="spotify-cd-disc" aria-hidden="true">
+            <div class="spotify-cd-shine"></div>
+            <div class="spotify-cd-label">♪</div>
+            <div class="spotify-cd-hole"></div>
+        </div>
+
+        <button class="audio-play-btn" id="spotifyToggleBtn" aria-label="Open Spotify Playlist" title="Open Spotify Playlist">🎵</button>
+        <div class="audio-track-info">
+            <span class="audio-track-title">MICKO'S PLAYLIST</span>
+            <span class="audio-track-artist">SPOTIFY • CLICK TO PLAY</span>
+        </div>
+        <div class="equalizer-wave" aria-hidden="true">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+        </div>
+    </aside>
+
+    <!-- Non-intrusive Cursor-Reactive Floating Music Notes Layer -->
+    <div class="music-notes-layer" id="musicNotesLayer" aria-hidden="true"></div>
+
+    <!-- Top Continuous Animated Marquee Ribbons -->
+    <div class="marquee-system-top" aria-hidden="true">
+        <div class="marquee-strip marquee-hazard">
+            <div class="marquee-track marquee-track-left">
+                <span>⚡ MICKO JAMES AMOLO</span>
+                <span>★ BSIT 3RD YEAR @ DSSC</span>
+                <span>💥 DIGITAL REBEL &amp; ILLUSTRATOR</span>
+                <span>⚡ C# &amp; LARAVEL SYSTEM ARCHITECT</span>
+                <span>🔥 GRAPHIC &amp; PUBMAT STYLIST</span>
+                <span>⚡ DULANGAN, DIGOS CITY</span>
+                <span>★ 100% RAW PASSION &amp; CODE</span>
+                <span>⚡ MICKO JAMES AMOLO</span>
+                <span>★ BSIT 3RD YEAR @ DSSC</span>
+                <span>💥 DIGITAL REBEL &amp; ILLUSTRATOR</span>
+                <span>⚡ C# &amp; LARAVEL SYSTEM ARCHITECT</span>
+                <span>🔥 GRAPHIC &amp; PUBMAT STYLIST</span>
+                <span>⚡ DULANGAN, DIGOS CITY</span>
+                <span>★ 100% RAW PASSION &amp; CODE</span>
+            </div>
+        </div>
+        <div class="marquee-strip marquee-neon">
+            <div class="marquee-track marquee-track-right">
+                <span>🔥 AVAILABLE FOR COMMISSIONS</span>
+                <span>⚡ STREET ZINE AESTHETICS</span>
+                <span>🎨 DYNAMIC CHARACTER INKING</span>
+                <span>💻 FULL-STACK SYSTEMS</span>
+                <span>🚀 OPEN TO COLLABORATIONS</span>
+                <span>🔥 AVAILABLE FOR COMMISSIONS</span>
+                <span>⚡ STREET ZINE AESTHETICS</span>
+                <span>🎨 DYNAMIC CHARACTER INKING</span>
+                <span>💻 FULL-STACK SYSTEMS</span>
+                <span>🚀 OPEN TO COLLABORATIONS</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- ===================================================================
+             Hero Section
+             =================================================================== -->
+        <section id="hero" class="hero-section">
+            <div class="hero-comic-burst" aria-hidden="true"></div>
+
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badges-row">
+                        <div class="hero-badge punk-pill">
+                            <span class="icon-pulse">⚡</span> IT SOPHOMORE &amp; DIGITAL ARTIST
+                        </div>
+                        <div class="advisory-badge" title="Parental Advisory Style Badge">
+                            <span class="advisory-main">PARENTAL ADVISORY</span>
+                            <span class="advisory-sub">EXPLICIT CREATIVITY</span>
+                        </div>
+                        <div class="comic-burst-chip">
+                            <span>★ 100% RAW ★</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Ransom Note Cutout Headline -->
+                    <h1 class="hero-title" aria-label="Micko James Amolo">
+                        <span class="name-line-1">
+                            <span class="ransom-letter r-yellow rot-neg2">M</span><span class="ransom-letter r-pink rot-pos3">I</span><span class="ransom-letter r-black rot-neg1">C</span><span class="ransom-letter r-cyan rot-pos2">K</span><span class="ransom-letter r-yellow rot-neg3">O</span>
+                            <span class="ransom-spacer"></span>
+                            <span class="ransom-word rot-pos1">JAMES</span>
+                        </span>
+                        <span class="name-line-2">
+                            <span class="ransom-letter r-pink rot-pos2">A</span><span class="ransom-letter r-cyan rot-neg2">M</span><span class="ransom-letter r-yellow rot-pos1">O</span><span class="ransom-letter r-black rot-neg3">L</span><span class="ransom-letter r-pink rot-pos2">O</span>
+                        </span>
+                    </h1>
+
+                    <div class="hero-roles">
+                        <span class="role-lead">I AM A</span>
+                        <span class="typewriter-box">
+                            <span class="typewriter-text"></span>
+                        </span>
+                    </div>
+
+                    <p class="hero-bio">
+                        A 20-year-old BSIT student from <strong>Dulangan, Digos City</strong> blending software
+                        development precision with expressive digital illustration and graphic design. Designing
+                        practical systems and striking visuals with passion.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#portfolio" class="btn btn-primary punk-btn-primary">
+                            <span class="btn-icon">🎨</span> Explore Creative Works
+                        </a>
+                        <a href="#contact" class="btn btn-secondary punk-btn-secondary">
+                            <span class="btn-icon">💬</span> Let's Connect
+                        </a>
+                        <button class="btn btn-creative open-resume-btn punk-btn-creative">
+                            <span class="btn-icon">📄</span> View Resume
+                        </button>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-tag">01</div>
+                            <span class="stat-number">3+</span>
+                            <span class="stat-label">Core Systems</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-tag">02</div>
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Art &amp; PubMats</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-tag">03</div>
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Leadership Orgs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="id-badge-perspective">
+                        <!-- Lanyard Suspension Rigging -->
+                        <div class="lanyard-rig" aria-hidden="true">
+                            <div class="lanyard-ring"></div>
+                            <div class="lanyard-strap">
+                                <div class="lanyard-stitch"></div>
+                            </div>
+                            <div class="lanyard-clip">
+                                <div class="lanyard-rivet"></div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive ID Badge Card -->
+                        <div class="id-badge-card" id="creativeIdCard" tabindex="0" role="region" aria-label="Micko James Amolo Creative ID Badge">
+                            <!-- Top Slot Cutout for Lanyard Hardware -->
+                            <div class="id-slot-hole" aria-hidden="true"></div>
+
+                            <!-- Header Bar: PASS // CREATIVE ID & VERIFIED 2026 -->
+                            <div class="id-badge-header">
+                                <div class="id-pass-title">
+                                    <span class="id-sparkle">✦</span>
+                                    <span class="id-pass-text">PASS // CREATIVE ID</span>
+                                </div>
+                                <div class="id-verified-pill">VERIFIED 2026</div>
+                            </div>
+
+                            <!-- Photo Viewport with HUD Reticle Corners -->
+                            <div class="id-photo-container">
+                                <span class="id-reticle reticle-tl" aria-hidden="true"></span>
+                                <span class="id-reticle reticle-tr" aria-hidden="true"></span>
+                                <span class="id-reticle reticle-bl" aria-hidden="true"></span>
+
+                                <!-- Portrait Image with Angle Switch -->
+                                <img src="images/me/1.jpg" alt="Micko James Amolo" class="id-photo-img" id="idPhotoImg" data-angle="1">
+
+                                <!-- Star Accent -->
+                                <div class="id-center-star" aria-hidden="true">★</div>
+
+                                <!-- Angle Switcher Pill Button -->
+                                <button type="button" class="id-angle-btn" id="idAngleBtn" aria-label="Switch Portrait Angle">
+                                    <span class="angle-cam-icon">📷</span> Angle (<span id="idAngleCurrent">1</span>/<span id="idAngleTotal">2</span>)
+                                </button>
+                            </div>
+
+                            <!-- Name & Title Info Block -->
+                            <div class="id-info-block">
+                                <h2 class="id-name">Micko James<br>Amolo</h2>
+                                <div class="id-role">DIGITAL ARTIST &amp; CREATIVE TECHNOLOGIST</div>
+                                <div class="id-location">
+                                    <span class="id-pin-icon">📍</span> Philippines // Remote &amp; WFH Ready
+                                </div>
+                            </div>
+
+                            <!-- ID Badge Footer: Barcode & Interactive Nudge -->
+                            <div class="id-badge-footer">
+                                <div class="id-barcode" aria-hidden="true" title="Identity Track Code">
+                                    <span class="bar-thick"></span><span></span><span class="bar-thick"></span>
+                                    <span></span><span></span><span class="bar-thick"></span><span></span>
+                                    <span></span><span class="bar-thick"></span><span class="bar-thick"></span>
+                                    <span></span><span></span><span class="bar-thick"></span><span></span>
+                                    <span></span><span class="bar-thick"></span><span></span><span></span>
+                                    <span class="bar-thick"></span><span></span><span class="bar-thick"></span>
+                                </div>
+                                <button type="button" class="id-nudge-btn" id="idNudgeBtn" title="Click to Nudge Badge">
+                                    <span class="nudge-hand">👋</span> Click to Nudge
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Angled Graphic Ticker Divider 1 -->
+        <div class="angled-ticker-divider tilt-left" aria-hidden="true">
+            <div class="ticker-track ticker-fast">
+                <span>★ ISSUE #01: THE ORIGIN STORY</span>
+                <span>⚡ DIGITAL ART × CODE</span>
+                <span>★ BSIT 3RD YEAR @ DSSC</span>
+                <span>🔥 DULANGAN, DIGOS CITY</span>
+                <span>★ RAW STREET PUNK AESTHETICS</span>
+                <span>★ ISSUE #01: THE ORIGIN STORY</span>
+                <span>⚡ DIGITAL ART × CODE</span>
+                <span>★ BSIT 3RD YEAR @ DSSC</span>
+                <span>🔥 DULANGAN, DIGOS CITY</span>
+                <span>★ RAW STREET PUNK AESTHETICS</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             About Section
+             =================================================================== -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">ISSUE 01 // WHO I AM</span>
+                    <h2 class="section-title">About <span class="text-highlight-pink">Me</span> <span class="stamp-badge">ORIGIN</span></h2>
+                    <p class="section-description">
+                        Bridging the technical realm of computing with visual storytelling and graphic craft.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="tape-strip tape-center" aria-hidden="true"></div>
+                        <div class="card-comic-tag">DOSSIER #2026</div>
+
+                        <h3 class="about-greeting">HELLO! I'M MICKO</h3>
+                        <p>
+                            I am a 20-year-old college student from <strong>Dulangan, Digos City, Davao del
+                                Sur</strong>, currently in my third year pursuing a Bachelor of Science in Information
+                            Technology at <strong>Davao Del Sur State College (DSSC)</strong>.
+                        </p>
+                        <p>
+                            My creative journey began as a passionate hobby in Senior High School with digital character
+                            illustration. Over the years, I expanded into graphic design, producing infographics, event
+                            PubMats, scenery photography, and multimedia video editing.
+                        </p>
+                        <p>
+                            Whether architecting database-driven applications in <strong>C# &amp; MySQL</strong> or crafting
+                            stylized visuals in <strong>IbisPaint X &amp; Canva</strong>, I strive to merge computational
+                            logic with artistic finesse.
+                        </p>
+
+                        <div class="personality-tags">
+                            <div class="personality-pill">🎨 <strong>ISFP-A</strong> Personality</div>
+                            <div class="personality-pill">♊ <strong>Gemini</strong></div>
+                            <div class="personality-pill">📍 <strong>Digos City, PH</strong></div>
+                            <div class="personality-pill">🎓 <strong>BSIT Sophomore</strong></div>
+                        </div>
+
+                        <div class="about-actions">
+                            <button class="btn btn-primary open-resume-btn">📄 Interactive Resume</button>
+                            <a href="media/Micko_Resume.pdf" download class="btn btn-secondary">⬇️ Download PDF</a>
+                        </div>
+                    </div>
+
+                    <!-- Skills Matrix -->
+                    <div id="skills" class="skills-column">
+                        <div class="skill-category-card skill-cat-dev">
+                            <div class="skill-category-header">
+                                <div class="skill-category-icon">💻</div>
+                                <h3 class="skill-category-title">Development &amp; Technologies</h3>
+                            </div>
+                            <div class="skills-pills-wrap">
+                                <span class="skill-chip chip-yellow">C# (.NET)</span>
+                                <span class="skill-chip chip-cyan">Java</span>
+                                <span class="skill-chip chip-pink">Laravel</span>
+                                <span class="skill-chip chip-purple">PHP</span>
+                                <span class="skill-chip chip-green">MySQL</span>
+                                <span class="skill-chip chip-yellow">XAMPP</span>
+                                <span class="skill-chip chip-cyan">HTML &amp; CSS</span>
+                                <span class="skill-chip chip-pink">JavaScript</span>
+                                <span class="skill-chip chip-purple">NetBeans IDE</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category-card skill-cat-art">
+                            <div class="skill-category-header">
+                                <div class="skill-category-icon">🎨</div>
+                                <h3 class="skill-category-title">Digital Art &amp; Graphic Design</h3>
+                            </div>
+                            <div class="skills-pills-wrap">
+                                <span class="skill-chip chip-pink">IbisPaint X</span>
+                                <span class="skill-chip chip-yellow">Canva Pro</span>
+                                <span class="skill-chip chip-cyan">Character Illustration</span>
+                                <span class="skill-chip chip-green">PubMat Design</span>
+                                <span class="skill-chip chip-purple">Infographics</span>
+                                <span class="skill-chip chip-pink">Event Poster Styling</span>
+                                <span class="skill-chip chip-yellow">Typography &amp; Layout</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category-card skill-cat-media">
+                            <div class="skill-category-header">
+                                <div class="skill-category-icon">📷</div>
+                                <h3 class="skill-category-title">Multimedia &amp; Creative Tools</h3>
+                            </div>
+                            <div class="skills-pills-wrap">
+                                <span class="skill-chip chip-cyan">Scenery Photography</span>
+                                <span class="skill-chip chip-pink">Video Editing</span>
+                                <span class="skill-chip chip-yellow">Visual Storytelling</span>
+                                <span class="skill-chip chip-green">Color Grading</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Angled Graphic Ticker Divider 2 -->
+        <div class="angled-ticker-divider tilt-right" aria-hidden="true">
+            <div class="ticker-track ticker-reverse">
+                <span>🏛️ FACTIONS &amp; ALLIANCES</span>
+                <span>📢 SITS PIO</span>
+                <span>🛠️ SIDS TECHNICAL COMMITEE</span>
+                <span>🎨 TUDLOK DIGITAL ART GUILD</span>
+                <span>🏛️ FACTIONS &amp; ALLIANCES</span>
+                <span>📢 SITS PIO</span>
+                <span>🛠️ SIDS TECHNICAL COMMITEE</span>
+                <span>🎨 TUDLOK DIGITAL ART GUILD</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             Experiences & Organizations
+             =================================================================== -->
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">ISSUE 02 // ALLIANCE &amp; GUILDS</span>
+                    <h2 class="section-title">Experiences &amp; <span class="text-highlight-yellow">Organizations</span> <span class="stamp-badge">LEADERSHIP</span></h2>
+                    <p class="section-description">
+                        Active student leadership and creative committee contributions across campus organizations.
+                    </p>
+                </div>
+
+                <div class="orgs-grid">
+                    <!-- SIDS -->
+                    <article class="org-card org-card-1">
+                        <div class="tape-strip tape-corner-tr" aria-hidden="true"></div>
+                        <div class="org-card-top">
+                            <div class="org-logo-wrapper">
+                                <img src="images/logo/sids-logo.png" alt="SIDS Logo" class="org-logo-img" loading="lazy">
+                            </div>
+                            <div class="org-title-group">
+                                <h3>Society of Information &amp; Digital Sciences</h3>
+                                <span class="org-acronym ac-cyan">SIDS</span>
+                            </div>
+                        </div>
+                        <div class="org-role-badge">
+                            <span>🛠️</span> Technical &amp; Publication Material Committee
+                        </div>
+                        <p>
+                            Leading publication materials (PubMats), infographics, and technical visual assets for
+                            college events, workshops, and digital science initiatives.
+                        </p>
+                    </article>
+
+                    <!-- SITS -->
+                    <article class="org-card org-card-2">
+                        <div class="tape-strip tape-corner-tr hazard-tape" aria-hidden="true"></div>
+                        <div class="org-card-top">
+                            <div class="org-logo-wrapper">
+                                <img src="images/logo/sits-logo.png" alt="SITS Logo" class="org-logo-img" loading="lazy">
+                            </div>
+                            <div class="org-title-group">
+                                <h3>Society of Information Technology Students</h3>
+                                <span class="org-acronym ac-yellow">SITS</span>
+                            </div>
+                        </div>
+                        <div class="org-role-badge">
+                            <span>📢</span> Public Information Officer (PIO)
+                        </div>
+                        <p>
+                            Overseeing official student body communications, information dissemination, announcements,
+                            and visual media campaigns across the department.
+                        </p>
+                    </article>
+
+                    <!-- Tudlok -->
+                    <article class="org-card org-card-3">
+                        <div class="tape-strip tape-corner-tr" aria-hidden="true"></div>
+                        <div class="org-card-top">
+                            <div class="org-logo-wrapper">
+                                <img src="images/logo/tudlok-logo.png" alt="Tudlok Logo" class="org-logo-img" loading="lazy">
+                            </div>
+                            <div class="org-title-group">
+                                <h3>Tudlok Digital Art Guild</h3>
+                                <span class="org-acronym ac-pink">TUDLOK</span>
+                            </div>
+                        </div>
+                        <div class="org-role-badge">
+                            <span>🎨</span> Digital Art Committee
+                        </div>
+                        <p>
+                            Collaborating with fellow digital artists on character concepts, creative workshops, visual
+                            exhibits, and community art showcases.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Angled Graphic Ticker Divider 3 -->
+        <div class="angled-ticker-divider tilt-left" aria-hidden="true">
+            <div class="ticker-track ticker-fast">
+                <span>⚡ 100% HAND-CRAFTED SYSTEMS</span>
+                <span>🔥 FULL-STACK LARAVEL &amp; C# DESKTOP</span>
+                <span>⚡ MYSQL ARCHITECTURE</span>
+                <span>🚀 ZERO SYSTEM CRASHES</span>
+                <span>⚡ 100% HAND-CRAFTED SYSTEMS</span>
+                <span>🔥 FULL-STACK LARAVEL &amp; C# DESKTOP</span>
+                <span>⚡ MYSQL ARCHITECTURE</span>
+                <span>🚀 ZERO SYSTEM CRASHES</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             Development Projects
+             =================================================================== -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">ISSUE 03 // CODED ARSENAL</span>
+                    <h2 class="section-title">Development <span class="text-highlight-cyan">Projects</span> <span class="stamp-badge">SYSTEMS</span></h2>
+                    <p class="section-description">
+                        Practical desktop and web software built to streamline workflows, manage data, and engage users.
+                    </p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-btn project-filter-btn active" data-filter="all">All Systems (3)</button>
+                    <button class="filter-btn project-filter-btn" data-filter="desktop">Desktop Applications</button>
+                    <button class="filter-btn project-filter-btn" data-filter="web">Web Platforms</button>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- PulsoDSPH -->
+                    <article class="project-card proj-card-1 is-clickable" data-category="desktop" data-project-id="pulsodsph" tabindex="0" role="button" aria-label="View PulsoDSPH system preview and details">
+                        <div class="tape-strip tape-corner-tl" aria-hidden="true"></div>
+                        <div class="proj-badge-top">SYSTEM #01 // HEALTHCARE</div>
+                        <div>
+                            <div class="project-header">
+                                <div class="project-icon">🏥</div>
+                                <span class="project-type-tag">Desktop App</span>
+                            </div>
+                            <h3 class="project-title">PulsoDSPH</h3>
+                            <p class="project-description">
+                                A comprehensive healthcare information desktop system designed to eliminate fragmented
+                                paper records. Provides administrative staff and super admins with centralized patient
+                                encoding, document verification, and status monitoring.
+                            </p>
+                            <ul class="project-highlights">
+                                <li>Secure role-based access control (Admin &amp; Staff)</li>
+                                <li>Patient document verification &amp; audit log history</li>
+                                <li>Real-time search and record completeness validation</li>
+                            </ul>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="project-tech-stack">
+                                <span class="tech-tag">C# (.NET)</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">XAMPP</span>
+                                <span class="tech-tag">Windows Forms</span>
+                            </div>
+                            <div class="project-click-hint">🖼️ Click to view screenshots &amp; info →</div>
+                        </div>
+                    </article>
+
+                    <!-- Cultural Landmark Explorer -->
+                    <article class="project-card proj-card-2 is-clickable" data-category="web" data-project-id="cultural-landmark-explorer" data-url="" tabindex="0" role="button" aria-label="View Cultural Landmark Explorer system details">
+                        <div class="tape-strip tape-corner-tl hazard-tape" aria-hidden="true"></div>
+                        <div class="proj-badge-top">SYSTEM #02 // HERITAGE</div>
+                        <div>
+                            <div class="project-header">
+                                <div class="project-icon">🏛️</div>
+                                <span class="project-type-tag">Web Platform</span>
+                            </div>
+                            <h3 class="project-title">Cultural Landmark Explorer</h3>
+                            <p class="project-description">
+                                An interactive web-based educational system built to foster cultural appreciation and
+                                sensitivity. Features rich multimedia journeys through landmark historical destinations
+                                across the Philippines and Cambodia.
+                            </p>
+                            <ul class="project-highlights">
+                                <li>Interactive landmark tours &amp; historical timelines</li>
+                                <li>Responsive MVC architecture with Laravel blade views</li>
+                                <li>Dynamic database querying with MySQL</li>
+                            </ul>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="project-tech-stack">
+                                <span class="tech-tag">Laravel</span>
+                                <span class="tech-tag">PHP</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Bootstrap / CSS3</span>
+                            </div>
+                            <div class="project-click-hint">🌐 Click to view system info →</div>
+                        </div>
+                    </article>
+
+                    <!-- Employee Management System -->
+                    <article class="project-card proj-card-3 is-clickable" data-category="desktop" data-project-id="employee-management-system" tabindex="0" role="button" aria-label="View Employee Management System details">
+                        <div class="tape-strip tape-corner-tl" aria-hidden="true"></div>
+                        <div class="proj-badge-top">SYSTEM #03 // ENTERPRISE</div>
+                        <div>
+                            <div class="project-header">
+                                <div class="project-icon">👥</div>
+                                <span class="project-type-tag">Desktop App</span>
+                            </div>
+                            <h3 class="project-title">Employee Management System</h3>
+                            <p class="project-description">
+                                A robust administrative desktop application designed to manage organizational staffing
+                                records, track employment workflows, monitor employee departments, and calculate
+                                summaries within a centralized user interface.
+                            </p>
+                            <ul class="project-highlights">
+                                <li>Full CRUD employee records management</li>
+                                <li>Departmental filtering and reporting</li>
+                                <li>Built with Swing UI architecture in NetBeans</li>
+                            </ul>
+                        </div>
+                        <div class="project-card-footer">
+                            <div class="project-tech-stack">
+                                <span class="tech-tag">Java</span>
+                                <span class="tech-tag">NetBeans IDE</span>
+                                <span class="tech-tag">Swing UI</span>
+                                <span class="tech-tag">OOP Architecture</span>
+                            </div>
+                            <div class="project-click-hint">👁️ Click to view system info →</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Angled Graphic Ticker Divider 4 -->
+        <div class="angled-ticker-divider tilt-right" aria-hidden="true">
+            <div class="ticker-track ticker-reverse">
+                <span>🎨 CREATIVE VAULT: EXHIBIT</span>
+                <span>💥 CHARACTER ILLUSTRATIONS</span>
+                <span>📐 OFFICIAL COLLEGE PUBMATS</span>
+                <span>📷 SCENERY SHOTS</span>
+                <span>🎨 CREATIVE VAULT: EXHIBIT</span>
+                <span>💥 CHARACTER ILLUSTRATIONS</span>
+                <span>📐 OFFICIAL COLLEGE PUBMATS</span>
+                <span>📷 SCENERY SHOTS</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             Portfolio / Sample Works & Lightbox
+             =================================================================== -->
+        <section id="portfolio" class="section catalog-exhibition-section">
+            <div class="container">
+                <!-- Section Header Matching Picture 2 -->
+                <div class="catalog-header-block">
+                    <div class="catalog-eyebrow">
+                        <span class="catalog-flame">🔥</span> CATALOG EXHIBITION // 视觉作品展示
+                    </div>
+                    <h2 class="catalog-main-heading" id="catalogHeadingTitle">DIGITAL ART &amp; ILLUSTRATION</h2>
+
+                    <!-- View Mode Controls & Category Switchers -->
+                    <div class="catalog-controls-bar">
+                        <div class="catalog-view-modes">
+                            <button type="button" class="exhibit-view-btn active" data-view="cinema">
+                                <span class="view-btn-icon">🎦</span> Moving Cinema
+                            </button>
+                            <button type="button" class="exhibit-view-btn" data-view="index">
+                                <span class="view-btn-icon">⊞</span> All Index (<span id="catalogCountBadge">17</span>)
+                            </button>
+                        </div>
+
+                        <div class="catalog-category-tabs">
+                            <button type="button" class="catalog-cat-btn active" data-category="digital-art">
+                                🎨 Digital Art (17)
+                            </button>
+                            <button type="button" class="catalog-cat-btn" data-category="graphic-design">
+                                📐 Graphic Design (16)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Focus Stage Box -->
+                <div class="stage-frame-box" id="stageFrameBox">
+                    <!-- Dynamic Kinetic Laser Motion Progress Bar -->
+                    <div class="stage-motion-progress-container" id="stageMotionProgressContainer" title="Motion Flow Timeline Progress">
+                        <div class="stage-motion-progress-bar" id="stageMotionProgressBar"></div>
+                    </div>
+
+                    <!-- Top Subheader Bar -->
+                    <div class="stage-top-bar">
+                        <div class="stage-status-tag">
+                            <span class="stage-status-dot" id="stageStatusDot" aria-hidden="true"></span>
+                            <span class="stage-status-title" id="stageStatusTitle">CENTER FOCUS STAGE // SHARP IN CENTER, BLURRED ON SIDES</span>
+                        </div>
+                        
+                        <!-- Dedicated Motion Flow Controller -->
+                        <div class="stage-motion-controller">
+                            <div class="stage-motion-status-pill" id="stageMotionStatusPill">
+                                <span class="motion-pulse-dot" id="motionPulseDot"></span>
+                                <span class="motion-status-text" id="stageMotionStatusText">AUTO-FLOWING</span>
+                            </div>
+
+                            <button type="button" class="stage-motion-btn btn-motion-active" id="stageFlowToggle" title="Pause or Resume Auto-Glide [Space]" aria-label="Pause or resume auto motion">
+                                <span class="motion-btn-icon" id="stageMotionBtnIcon">❚❚</span>
+                                <span class="motion-btn-text" id="stageMotionBtnText">PAUSE MOTION</span>
+                            </button>
+
+                            <div class="stage-speed-group" aria-label="Glide Speed">
+                                <button type="button" class="stage-speed-btn" data-speed="6000" title="Slow Cinema (6s)">0.5x</button>
+                                <button type="button" class="stage-speed-btn active" data-speed="4000" title="Normal Pace (4s)">1.0x</button>
+                                <button type="button" class="stage-speed-btn" data-speed="2500" title="Fast Glide (2.5s)">1.5x</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D Stage Viewport -->
+                    <div class="stage-viewport" id="stageViewport">
+                        <!-- HUD Targeting Reticle Frame for Center Slide -->
+                        <div class="stage-reticle-overlay" aria-hidden="true">
+                            <div class="reticle-bracket bracket-top">
+                                <span class="bracket-corner corner-tl">⌜</span>
+                                <span class="bracket-text">100% SHARP</span>
+                                <span class="bracket-corner corner-tr">⌝</span>
+                            </div>
+                            <div class="reticle-bracket bracket-bottom">
+                                <span class="bracket-corner corner-bl">⌞</span>
+                                <span class="bracket-text">RETICLE ACTIVE &nbsp;&nbsp;&nbsp; FOCUSED</span>
+                                <span class="bracket-corner corner-br">⌟</span>
+                            </div>
+                        </div>
+
+                        <!-- Track Container holding the artwork cards -->
+                        <div class="stage-track" id="stageTrack">
+                            <!-- Digital Art Items (Category: digital-art) -->
+                            <div class="stage-card" data-category="digital-art" data-index="1"
+                                data-img="images/digital-art/DEADSHOT.png"
+                                data-title="DEADSHOT // Tactical Inker"
+                                data-tag="Character Illustration"
+                                data-tools="IbisPaint X &amp; Digital Brushwork"
+                                data-desc="High-intensity tactical character illustration with sharp linework and cyberpunk aesthetics.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#01</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/DEADSHOT.png" alt="DEADSHOT // Tactical Inker" class="stage-card-img" loading="eager">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">DEADSHOT // Tactical Inker</h3>
+                                        <div class="stage-card-tag">Character Illustration</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="2"
+                                data-img="images/digital-art/DEVOTION.webp"
+                                data-title="DEVOTION // Cyber Sanctuary"
+                                data-tag="Digital Concept"
+                                data-tools="Digital Painting &amp; Stylus"
+                                data-desc="Atmospheric digital painting with emotional lighting and spiritual storytelling.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#02</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/DEVOTION.webp" alt="DEVOTION // Cyber Sanctuary" class="stage-card-img" loading="eager">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">DEVOTION // Cyber Sanctuary</h3>
+                                        <div class="stage-card-tag">Digital Concept</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 03 matching screenshot -->
+                            <div class="stage-card active-focused" data-category="digital-art" data-index="3"
+                                data-img="images/digital-art/$tyl3.webp"
+                                data-title="$TYL3 // Streetwear Anime Concept"
+                                data-tag="Character Concept"
+                                data-tools="IbisPaint X (Digital Stylus)"
+                                data-desc="Stylized urban character concept featuring cyberpunk streetwear and dynamic inking.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#03</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/$tyl3.webp" alt="$TYL3 // Streetwear Anime Concept" class="stage-card-img" loading="eager">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">$TYL3 // Streetwear Anime Concept</h3>
+                                        <div class="stage-card-tag">Character Concept</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="4"
+                                data-img="images/digital-art/F4LL.webp"
+                                data-title="F4LL // Gravity &amp; Motion"
+                                data-tag="Dynamic Inking"
+                                data-tools="IbisPaint X"
+                                data-desc="Freefall character action study with fluid anatomy, dynamic angles, and kinetic energy.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#04</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/F4LL.webp" alt="F4LL // Gravity &amp; Motion" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">F4LL // Gravity &amp; Motion</h3>
+                                        <div class="stage-card-tag">Dynamic Inking</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="5"
+                                data-img="images/digital-art/HAZE.webp"
+                                data-title="HAZE // Neon Twilight"
+                                data-tag="Atmospheric Painting"
+                                data-tools="Digital Stylus &amp; Ambient Grade"
+                                data-desc="Ethereal character portrait bathed in hazy neon reflections and warm chromatic tones.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#05</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/HAZE.webp" alt="HAZE // Neon Twilight" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">HAZE // Neon Twilight</h3>
+                                        <div class="stage-card-tag">Atmospheric Painting</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="6"
+                                data-img="images/digital-art/InkTober.webp"
+                                data-title="InkTober // Monochrome Spirit"
+                                data-tag="Pen &amp; Ink Study"
+                                data-tools="Monochrome Inking Suite"
+                                data-desc="Traditional ink aesthetic rendered digitally with intricate crosshatching and high contrast.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#06</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/InkTober.webp" alt="InkTober // Monochrome Spirit" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">InkTober // Monochrome Spirit</h3>
+                                        <div class="stage-card-tag">Pen &amp; Ink Study</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="7"
+                                data-img="images/digital-art/J3AANS.webp"
+                                data-title="J3AANS // Street Fashion Study"
+                                data-tag="Fashion Concept"
+                                data-tools="Digital Illustration"
+                                data-desc="Modern streetwear fashion exploration with oversized denim textures and anime character stylization.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#07</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/J3AANS.webp" alt="J3AANS // Street Fashion Study" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">J3AANS // Street Fashion Study</h3>
+                                        <div class="stage-card-tag">Fashion Concept</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="8"
+                                data-img="images/digital-art/KINKUYOG.webp"
+                                data-title="KINKUYOG // Cultural Chronicle"
+                                data-tag="Character Art"
+                                data-tools="Digital Art Suite"
+                                data-desc="Expressive regional character concept blending traditional motifs with contemporary graphic style.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#08</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/KINKUYOG.webp" alt="KINKUYOG // Cultural Chronicle" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">KINKUYOG // Cultural Chronicle</h3>
+                                        <div class="stage-card-tag">Character Art</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="9"
+                                data-img="images/digital-art/Marlee MOTIV.webp"
+                                data-title="Marlee MOTIV // Sonic Persona"
+                                data-tag="Cover Artwork"
+                                data-tools="Digital Painting"
+                                data-desc="Stylized character tribute with bold color blocking, musical vibes, and expressive linework.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#09</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/Marlee MOTIV.webp" alt="Marlee MOTIV // Sonic Persona" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Marlee MOTIV // Sonic Persona</h3>
+                                        <div class="stage-card-tag">Cover Artwork</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="10"
+                                data-img="images/digital-art/PRESsure.webp"
+                                data-title="PRESsure // Kinetic Energy"
+                                data-tag="Expressive Inking"
+                                data-tools="IbisPaint X"
+                                data-desc="High-tension psychological character study rendered with fast ink strokes and graphic distress.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#10</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/PRESsure.webp" alt="PRESsure // Kinetic Energy" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">PRESsure // Kinetic Energy</h3>
+                                        <div class="stage-card-tag">Expressive Inking</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="11"
+                                data-img="images/digital-art/PRIMA.png"
+                                data-title="PRIMA // Ethereal Luminescence"
+                                data-tag="Digital Portrait"
+                                data-tools="Digital Stylus &amp; Soft Glow"
+                                data-desc="Delicate digital portrait capturing soft ambient backlighting and expressive eyes.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#11</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/PRIMA.png" alt="PRIMA // Ethereal Luminescence" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">PRIMA // Ethereal Luminescence</h3>
+                                        <div class="stage-card-tag">Digital Portrait</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="12"
+                                data-img="images/digital-art/REcKLeSS.png"
+                                data-title="REcKLeSS // Dual Harmony"
+                                data-tag="Streetwear Concept"
+                                data-tools="IbisPaint X"
+                                data-desc="Dynamic duo character illustration exploring youth culture, rebellion, and urban synergy.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#12</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/REcKLeSS.png" alt="REcKLeSS // Dual Harmony" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">REcKLeSS // Dual Harmony</h3>
+                                        <div class="stage-card-tag">Streetwear Concept</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="13"
+                                data-img="images/digital-art/WKND.webp"
+                                data-title="WKND // Lo-Fi Chillout"
+                                data-tag="Stylized Illustration"
+                                data-tools="Digital Illustration"
+                                data-desc="Relaxed weekend vibes captured in a warm anime aesthetic with nostalgic color grading.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#13</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/WKND.webp" alt="WKND // Lo-Fi Chillout" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">WKND // Lo-Fi Chillout</h3>
+                                        <div class="stage-card-tag">Stylized Illustration</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="14"
+                                data-img="images/digital-art/bakokang.webp"
+                                data-title="bakokang // Raw Ink Narrative"
+                                data-tag="Graphic Illustration"
+                                data-tools="Digital Ink &amp; Brush"
+                                data-desc="Raw comic-strip aesthetic featuring underground street culture and expressive character design.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#14</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/bakokang.webp" alt="bakokang // Raw Ink Narrative" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">bakokang // Raw Ink Narrative</h3>
+                                        <div class="stage-card-tag">Graphic Illustration</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="15"
+                                data-img="images/digital-art/pO$T.webp"
+                                data-title="pO$T // Glitch Transmission"
+                                data-tag="Visual Experiment"
+                                data-tools="Digital Mixed Media"
+                                data-desc="Experimental cyberpunk character art layered with glitch distortion and typographic textures.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#15</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/pO$T.webp" alt="pO$T // Glitch Transmission" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">pO$T // Glitch Transmission</h3>
+                                        <div class="stage-card-tag">Visual Experiment</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="16"
+                                data-img="images/digital-art/redred.png"
+                                data-title="redred // Crimson Resonance"
+                                data-tag="Character Art"
+                                data-tools="Digital Stylus"
+                                data-desc="Saturated monochromatic red illustration highlighting dramatic shadows and character attitude.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#16</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/redred.png" alt="redred // Crimson Resonance" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">redred // Crimson Resonance</h3>
+                                        <div class="stage-card-tag">Character Art</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="digital-art" data-index="17"
+                                data-img="images/digital-art/staR.png"
+                                data-title="staR // Cosmic Idol"
+                                data-tag="Anime Concept"
+                                data-tools="IbisPaint X &amp; Glow FX"
+                                data-desc="Stellar pop-inspired anime concept with glowing star motifs, sparkling eyes, and clean line art.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#17</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/digital-art/staR.png" alt="staR // Cosmic Idol" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">staR // Cosmic Idol</h3>
+                                        <div class="stage-card-tag">Anime Concept</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Graphic Design Items (Category: graphic-design) -->
+                            <div class="stage-card" data-category="graphic-design" data-index="1"
+                                data-img="images/graphic-design/ADELA (1).png"
+                                data-title="ADELA // Editorial Feature"
+                                data-tag="Social Media PubMat"
+                                data-tools="Canva Pro &amp; Photoshop"
+                                data-desc="Official social media publication material crafted with modern layout and clean editorial typography.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#01</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/ADELA (1).png" alt="ADELA // Editorial Feature" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">ADELA // Editorial Feature</h3>
+                                        <div class="stage-card-tag">Social Media PubMat</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="2"
+                                data-img="images/graphic-design/Birthday Post Template.png"
+                                data-title="Birthday Greeting Template"
+                                data-tag="Council Template"
+                                data-tools="Canva Pro &amp; Typography"
+                                data-desc="Standardized birthday celebratory template designed for college organization officer recognitions.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#02</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/Birthday Post Template.png" alt="Birthday Greeting Template" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Birthday Greeting Template</h3>
+                                        <div class="stage-card-tag">Council Template</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="3"
+                                data-img="images/graphic-design/Bookmark.png"
+                                data-title="Bookmark // Print Edition"
+                                data-tag="Print Collateral"
+                                data-tools="Digital Layout Suite"
+                                data-desc="Collectible promotional bookmark design formatted for high-resolution dual-sided print.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#03</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/Bookmark.png" alt="Bookmark // Print Edition" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Bookmark // Print Edition</h3>
+                                        <div class="stage-card-tag">Print Collateral</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="4"
+                                data-img="images/graphic-design/Buwan ng Wika Posting.png"
+                                data-title="Buwan ng Wika // Feed PubMat"
+                                data-tag="Cultural Campaign"
+                                data-tools="IbisPaint X &amp; Canva"
+                                data-desc="Filipino heritage cultural celebration social media post with native motifs and festive colors.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#04</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/Buwan ng Wika Posting.png" alt="Buwan ng Wika // Feed PubMat" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Buwan ng Wika // Feed PubMat</h3>
+                                        <div class="stage-card-tag">Cultural Campaign</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="5"
+                                data-img="images/graphic-design/Buwan ng Wika.png"
+                                data-title="Buwan ng Wika // Official Poster"
+                                data-tag="Key Visual Poster"
+                                data-tools="Canva &amp; Digital Painting"
+                                data-desc="Flagship promotional poster for Davao Del Sur State College celebrating national language month.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#05</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/Buwan ng Wika.png" alt="Buwan ng Wika // Official Poster" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Buwan ng Wika // Official Poster</h3>
+                                        <div class="stage-card-tag">Key Visual Poster</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="6"
+                                data-img="images/graphic-design/CORTIS (1).png"
+                                data-title="CORTIS // Music Showcase"
+                                data-tag="Event Poster"
+                                data-tools="Graphic Suite"
+                                data-desc="Vibrant music and concert visual poster featuring stylized artist portraits and electric typography.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#06</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/CORTIS (1).png" alt="CORTIS // Music Showcase" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">CORTIS // Music Showcase</h3>
+                                        <div class="stage-card-tag">Event Poster</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="7"
+                                data-img="images/graphic-design/Final.png"
+                                data-title="Final // College Assembly"
+                                data-tag="Event Publication"
+                                data-tools="Canva &amp; Typography"
+                                data-desc="Official event publication material for student council general assembly and summit.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#07</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/Final.png" alt="Final // College Assembly" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Final // College Assembly</h3>
+                                        <div class="stage-card-tag">Event Publication</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="8"
+                                data-img="images/graphic-design/Finall.png"
+                                data-title="Finall // Assembly Campaign"
+                                data-tag="Campaign Visual"
+                                data-tools="Graphic Suite"
+                                data-desc="Comprehensive campaign visual banner created for college department announcements.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#08</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/Finall.png" alt="Finall // Assembly Campaign" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Finall // Assembly Campaign</h3>
+                                        <div class="stage-card-tag">Campaign Visual</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="9"
+                                data-img="images/graphic-design/I'd rather be a nobody (2).png"
+                                data-title="Nobody Issue // Vol. 01"
+                                data-tag="Zine &amp; Editorial"
+                                data-tools="Editorial Layout &amp; Typography"
+                                data-desc="Alternative punk zine cover concept exploring identity, independence, and raw typographic angst.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#09</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/I'd rather be a nobody (2).png" alt="Nobody Issue // Vol. 01" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Nobody Issue // Vol. 01</h3>
+                                        <div class="stage-card-tag">Zine &amp; Editorial</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="10"
+                                data-img="images/graphic-design/I'd rather be a nobody (4).png"
+                                data-title="Nobody Issue // Vol. 02"
+                                data-tag="Zine &amp; Editorial"
+                                data-tools="Editorial Layout &amp; Typography"
+                                data-desc="Second installment of the experimental street zine series with grunge textures and bold type.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#10</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/I'd rather be a nobody (4).png" alt="Nobody Issue // Vol. 02" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Nobody Issue // Vol. 02</h3>
+                                        <div class="stage-card-tag">Zine &amp; Editorial</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="11"
+                                data-img="images/graphic-design/JENNIE (1).png"
+                                data-title="JENNIE // Pop Icon Tribute"
+                                data-tag="Graphic Poster"
+                                data-tools="Digital Composition &amp; Photoshop"
+                                data-desc="Striking music tribute poster highlighting celebrity aesthetics with high-contrast graphic overlays.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#11</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/JENNIE (1).png" alt="JENNIE // Pop Icon Tribute" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">JENNIE // Pop Icon Tribute</h3>
+                                        <div class="stage-card-tag">Graphic Poster</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="12"
+                                data-img="images/graphic-design/OFFICERS POSTING.png"
+                                data-title="Council Officers Intro"
+                                data-tag="Student Council PubMat"
+                                data-tools="Canva Pro"
+                                data-desc="Official introductory publication material showcasing student leaders and elected department officers.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#12</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/OFFICERS POSTING.png" alt="Council Officers Intro" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Council Officers Intro</h3>
+                                        <div class="stage-card-tag">Student Council PubMat</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="13"
+                                data-img="images/graphic-design/REMNANT.png"
+                                data-title="REMNANT // Typographic Art"
+                                data-tag="Modern Poster"
+                                data-tools="Typography &amp; Graphic Suite"
+                                data-desc="Modern neo-brutalist typographical poster focusing on negative space, hierarchy, and bold impact.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#13</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/REMNANT.png" alt="REMNANT // Typographic Art" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">REMNANT // Typographic Art</h3>
+                                        <div class="stage-card-tag">Modern Poster</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="14"
+                                data-img="images/graphic-design/SDG Infographics.png"
+                                data-title="SDG 2026 // Infographic Poster"
+                                data-tag="Educational PubMat"
+                                data-tools="Canva Pro &amp; Data Graphics"
+                                data-desc="Educational infographic communicating United Nations Sustainable Development Goals with clarity.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#14</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/SDG Infographics.png" alt="SDG 2026 // Infographic Poster" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">SDG 2026 // Infographic Poster</h3>
+                                        <div class="stage-card-tag">Educational PubMat</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="15"
+                                data-img="images/graphic-design/acquaintance announcement.png"
+                                data-title="Acquaintance Party Teaser"
+                                data-tag="College Event PubMat"
+                                data-tools="Canva &amp; Digital Effects"
+                                data-desc="High-energy promotional pubmat announcing the annual DSSC computing students acquaintance night.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#15</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/acquaintance announcement.png" alt="Acquaintance Party Teaser" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Acquaintance Party Teaser</h3>
+                                        <div class="stage-card-tag">College Event PubMat</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stage-card" data-category="graphic-design" data-index="16"
+                                data-img="images/graphic-design/acquaintance moodboard.png"
+                                data-title="Acquaintance Moodboard"
+                                data-tag="Visual Identity"
+                                data-tools="Visual Moodboard Suite"
+                                data-desc="Concept moodboard establishing color palettes, themes, and design language for department events.">
+                                <div class="stage-card-inner">
+                                    <div class="card-badge-num">#16</div>
+                                    <button type="button" class="card-zoom-btn" title="Zoom Full Lightbox">
+                                        <span>⤢</span> ZOOM FULL
+                                    </button>
+                                    <img src="images/graphic-design/acquaintance moodboard.png" alt="Acquaintance Moodboard" class="stage-card-img" loading="lazy">
+                                    <div class="stage-card-scrim">
+                                        <h3 class="stage-card-title">Acquaintance Moodboard</h3>
+                                        <div class="stage-card-tag">Visual Identity</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Stage Navigation Control Deck Matching Picture 2 -->
+                    <div class="stage-control-deck">
+                        <button type="button" class="stage-deck-btn btn-stage-prev" id="stagePrevBtn" aria-label="Previous artwork">
+                            ❮ PREV
+                        </button>
+                        <div class="stage-counter-pill" id="stageCounter">
+                            03 / 17
+                        </div>
+                        <button type="button" class="stage-deck-btn btn-stage-next" id="stageNextBtn" aria-label="Next artwork">
+                            NEXT ❯
+                        </button>
+                    </div>
+                </div>
+
+                <!-- All Index Grid View (Shown when All Index toggle clicked) -->
+                <div class="catalog-index-grid" id="catalogIndexGrid" style="display: none;">
+                    <!-- Dynamically mirrored or statically populated by JS from the stage cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Angled Graphic Ticker Divider 5 -->
+        <div class="angled-ticker-divider tilt-left" aria-hidden="true">
+            <div class="ticker-track ticker-fast">
+                <span>🎬 MOTION EDIT &amp; KINETIC REEL</span>
+                <span>⚡ MP4 VIDEO ARCHIVE</span>
+                <span>💥 CREATIVE EDITING PROCESS</span>
+                <span>🎬 MOTION EDIT &amp; KINETIC REEL</span>
+                <span>⚡ MP4 VIDEO ARCHIVE</span>
+                <span>💥 CREATIVE EDITING PROCESS</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             Multimedia & Video Showcase - Cinema Exhibition
+             =================================================================== -->
+        <section id="multimedia" class="section catalog-exhibition-section video-exhibition-section">
+            <div class="container">
+                <!-- Section Header Matching Catalog Exhibition -->
+                <div class="catalog-header-block">
+                    <div class="catalog-eyebrow">
+                        <span class="catalog-flame">🎬</span> CINEMA EXHIBITION // 动态影像展示
+                    </div>
+                    <h2 class="catalog-main-heading" id="videoHeadingTitle">VIDEO &amp; MULTIMEDIA REEL</h2>
+
+                    <!-- View Mode Controls & Category Switchers -->
+                    <div class="catalog-controls-bar">
+                        <div class="catalog-view-modes">
+                            <button type="button" class="video-view-btn active" data-view="cinema">
+                                <span class="view-btn-icon">🎦</span> Cinema Stage
+                            </button>
+                            <button type="button" class="video-view-btn" data-view="index">
+                                <span class="view-btn-icon">⊞</span> Video Archive (2)
+                            </button>
+                        </div>
+
+                        <div class="catalog-category-tabs">
+                            <button type="button" class="video-cat-btn active" data-video-index="0">
+                                🎬 Creative Process (01)
+                            </button>
+                            <button type="button" class="video-cat-btn" data-video-index="1">
+                                ⚡ Acquaintance Teaser (02)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Focus Video Stage Box Matching Catalog Exhibition -->
+                <div class="stage-frame-box video-stage-frame-box" id="videoStageFrameBox">
+                    <!-- Top Subheader Bar -->
+                    <div class="stage-top-bar">
+                        <div class="stage-status-tag">
+                            <span class="stage-status-dot rec-dot" aria-hidden="true"></span>
+                            <span class="stage-status-title">LIVE CINEMA STAGE // 4K 60FPS CENTER FOCUS PLAYER</span>
+                        </div>
+                        
+                        <div class="stage-flow-widget">
+                            <span class="stage-flow-text" id="videoFlowStatus">Reel 01 Active</span>
+                            <div class="mini-eq-bars" aria-hidden="true">
+                                <span class="eq-mini-bar"></span>
+                                <span class="eq-mini-bar"></span>
+                                <span class="eq-mini-bar"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D Stage Viewport -->
+                    <div class="stage-viewport video-stage-viewport" id="videoStageViewport">
+                        <!-- HUD Targeting Reticle Frame for Center Slide -->
+                        <div class="stage-reticle-overlay video-reticle-overlay" aria-hidden="true">
+                            <div class="reticle-bracket bracket-top">
+                                <span class="bracket-corner corner-tl">⌜</span>
+                                <span class="bracket-text">100% 4K KINETIC REEL</span>
+                                <span class="bracket-corner corner-tr">⌝</span>
+                            </div>
+                            <div class="reticle-bracket bracket-bottom">
+                                <span class="bracket-corner corner-bl">⌞</span>
+                                <span class="bracket-text">RETICLE ACTIVE &nbsp;&nbsp;&nbsp; STEREO MASTER</span>
+                                <span class="bracket-corner corner-br">⌟</span>
+                            </div>
+                        </div>
+
+                        <!-- Track Container holding the video cards in 3D -->
+                        <div class="stage-track video-stage-track" id="videoStageTrack">
+                            <!-- Video Item 01 (Creative Process Reel) -->
+                            <div class="video-stage-card active-focused" data-video-index="0" id="videoCard0">
+                                <div class="video-card-inner">
+                                    <div class="card-badge-num">#01</div>
+                                    <div class="video-badge-spec">4K 60FPS</div>
+                                    <div class="video-player-embed">
+                                        <video id="multimediaVideo0" controls preload="metadata" class="video-element-main" playsinline poster="images/digital-art/DEADSHOT.png">
+                                            <source src="media/vid.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                        <div class="video-preview-overlay">
+                                            <div class="video-poster-scrim"></div>
+                                            <div class="video-play-hint">
+                                                <span class="play-hint-circle">▶</span>
+                                                <span class="play-hint-label">CLICK TO SWITCH REEL</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="video-card-scrim">
+                                        <div class="video-scrim-header">
+                                            <span class="skill-chip chip-pink">🎬 MP4 Video Reel</span>
+                                            <span class="video-timestamp-badge">01:42</span>
+                                        </div>
+                                        <h3 class="stage-card-title">Creative Process &amp; Video Reel</h3>
+                                        <p class="video-card-desc">Multimedia compilation &amp; creative video editing showcasing expressive motion and graphic inking.</p>
+                                        <div class="video-tools-row">
+                                            <span class="video-tool-tag">Canva Pro</span>
+                                            <span class="video-tool-tag">CapCut</span>
+                                            <span class="video-tool-tag">Motion Inking</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Video Item 02 (Acquaintance Teaser Official Promo) -->
+                            <div class="video-stage-card preview-card" data-video-index="1" id="videoCard1">
+                                <div class="video-card-inner">
+                                    <div class="card-badge-num">#02</div>
+                                    <div class="video-badge-spec">1080P PROMO</div>
+                                    <div class="video-player-embed">
+                                        <video id="multimediaVideo1" controls preload="metadata" class="video-element-main" playsinline poster="images/graphic-design/acquaintance announcement.png">
+                                            <source src="media/Acquaintance Teaser.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                        <div class="video-preview-overlay">
+                                            <div class="video-poster-scrim"></div>
+                                            <div class="video-play-hint">
+                                                <span class="play-hint-circle">▶</span>
+                                                <span class="play-hint-label">CLICK TO SWITCH REEL</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="video-card-scrim">
+                                        <div class="video-scrim-header">
+                                            <span class="skill-chip chip-cyan">⚡ College Promo</span>
+                                            <span class="video-timestamp-badge">00:30</span>
+                                        </div>
+                                        <h3 class="stage-card-title">Acquaintance Teaser // Official Promo</h3>
+                                        <p class="video-card-desc">High-energy promotional teaser edit created for the official college acquaintance night event.</p>
+                                        <div class="video-tools-row">
+                                            <span class="video-tool-tag">Premiere Pro</span>
+                                            <span class="video-tool-tag">Sound Design</span>
+                                            <span class="video-tool-tag">Typography</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Stage Navigation Control Deck Matching Catalog Exhibition -->
+                    <div class="stage-control-deck video-control-deck">
+                        <button type="button" class="stage-deck-btn btn-video-deck-prev" id="videoPrevBtn" aria-label="Previous video">
+                            ❮ PREV REEL
+                        </button>
+                        <div class="stage-counter-pill" id="videoCounter">
+                            REEL 01 / 02
+                        </div>
+                        <button type="button" class="stage-deck-btn btn-video-deck-next" id="videoNextBtn" aria-label="Next video">
+                            NEXT REEL ❯
+                        </button>
+                    </div>
+                </div>
+
+                <!-- All Video Index Grid View (Hidden by default, shown when toggled) -->
+                <div class="catalog-index-grid video-index-grid" id="videoIndexGrid" style="display: none;">
+                    <div class="video-grid-card" data-video-index="0">
+                        <div class="video-grid-thumb-box">
+                            <span class="grid-badge">#01</span>
+                            <span class="grid-play-icon">▶</span>
+                            <img src="images/digital-art/DEADSHOT.png" alt="Creative Reel Poster" class="video-grid-thumb">
+                        </div>
+                        <div class="video-grid-body">
+                            <span class="skill-chip chip-pink">🎬 Process Reel</span>
+                            <h3 class="video-grid-title">Creative Process &amp; Video Reel</h3>
+                            <p class="video-grid-desc">Multimedia compilation &amp; creative video editing showcasing expressive motion and graphic inking.</p>
+                            <button type="button" class="btn btn-sm btn-outline-cyan switch-grid-video-btn" data-video-index="0">▶ Play on Cinema Stage</button>
+                        </div>
+                    </div>
+
+                    <div class="video-grid-card" data-video-index="1">
+                        <div class="video-grid-thumb-box">
+                            <span class="grid-badge">#02</span>
+                            <span class="grid-play-icon">▶</span>
+                            <img src="images/graphic-design/acquaintance announcement.png" alt="Acquaintance Poster" class="video-grid-thumb">
+                        </div>
+                        <div class="video-grid-body">
+                            <span class="skill-chip chip-cyan">⚡ Event Teaser</span>
+                            <h3 class="video-grid-title">Acquaintance Teaser // Official Promo</h3>
+                            <p class="video-grid-desc">High-energy promotional teaser edit created for the official college acquaintance night event.</p>
+                            <button type="button" class="btn btn-sm btn-outline-yellow switch-grid-video-btn" data-video-index="1">▶ Play on Cinema Stage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Angled Graphic Ticker Divider 6 -->
+        <div class="angled-ticker-divider tilt-right" aria-hidden="true">
+            <div class="ticker-track ticker-reverse">
+                <span>📅 DSSC BSIT 3RD YEAR BATTLE PLAN</span>
+                <span>⚡ MON &amp; TUE SESSIONS</span>
+                <span>🌿 FRIDAY REST &amp; ART STUDIO</span>
+                <span>📅 DSSC BSIT 3RD YEAR BATTLE PLAN</span>
+                <span>⚡ MON &amp; TUE SESSIONS</span>
+                <span>🌿 FRIDAY REST &amp; ART STUDIO</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             Course Schedule Section
+             =================================================================== -->
+        <section id="schedule" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">ISSUE 06 // BATTLE PLAN</span>
+                    <h2 class="section-title">Course <span class="text-highlight-cyan">Schedule</span> <span class="stamp-badge">TIMETABLE</span></h2>
+                    <p class="section-description">
+                        Weekly academic timetable for 3rd Year BS Information Technology at DSSC.
+                    </p>
+                </div>
+
+                <!-- Schedule Day Selector -->
+                <div class="schedule-tabs">
+                    <button class="schedule-tab-btn active" data-day="all">All Days</button>
+                    <button class="schedule-tab-btn" data-day="monday">Monday (3 Classes)</button>
+                    <button class="schedule-tab-btn" data-day="tuesday">Tuesday (4 Classes)</button>
+                    <button class="schedule-tab-btn" data-day="friday">Friday (Rest Day)</button>
+                </div>
+
+                <div class="schedule-grid">
+                    <!-- Monday -->
+                    <div class="schedule-day-card sched-card-1" data-day="monday">
+                        <div class="tape-strip tape-corner-tr" aria-hidden="true"></div>
+                        <div class="schedule-day-header">
+                            <h3 class="schedule-day-title">Monday</h3>
+                            <span class="schedule-day-badge">3 Sessions</span>
+                        </div>
+                        <div class="schedule-items-list">
+                            <div class="schedule-item">
+                                <span class="schedule-time-badge">⏰ 7:30 AM - 9:00 AM</span>
+                                <h4 class="schedule-course-title">Web Technology</h4>
+                                <div class="schedule-meta-row">
+                                    <span>Frontend &amp; Fullstack Development</span>
+                                    <span class="schedule-room-tag">🏛️ Lab 5</span>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="schedule-time-badge">⏰ 10:30 AM - 12:00 PM</span>
+                                <h4 class="schedule-course-title">Artificial Intelligence</h4>
+                                <div class="schedule-meta-row">
+                                    <span>Algorithms &amp; Intelligent Systems</span>
+                                    <span class="schedule-room-tag">🏛️ Lab 1</span>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="schedule-time-badge">⏰ 4:00 PM - 5:30 PM</span>
+                                <h4 class="schedule-course-title">Internet of Things</h4>
+                                <div class="schedule-meta-row">
+                                    <span>Sensors, Hardware &amp; Connectivity</span>
+                                    <span class="schedule-room-tag">🏛️ Lab 4</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tuesday -->
+                    <div class="schedule-day-card sched-card-2" data-day="tuesday">
+                        <div class="tape-strip tape-corner-tr hazard-tape" aria-hidden="true"></div>
+                        <div class="schedule-day-header">
+                            <h3 class="schedule-day-title">Tuesday</h3>
+                            <span class="schedule-day-badge">4 Sessions</span>
+                        </div>
+                        <div class="schedule-items-list">
+                            <div class="schedule-item">
+                                <span class="schedule-time-badge">⏰ 7:30 AM - 9:00 AM</span>
+                                <h4 class="schedule-course-title">Human-Computer Interaction</h4>
+                                <div class="schedule-meta-row">
+                                    <span>UI/UX Design Principles</span>
+                                    <span class="schedule-room-tag">🏛️ Lab 1</span>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="schedule-time-badge">⏰ 9:00 AM - 10:30 AM</span>
+                                <h4 class="schedule-course-title">System Analysis and Design</h4>
+                                <div class="schedule-meta-row">
+                                    <span>Software Engineering &amp; Architecture</span>
+                                    <span class="schedule-room-tag">🏛️ Lecture Hall</span>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="schedule-time-badge">⏰ 1:00 PM - 2:30 PM</span>
+                                <h4 class="schedule-course-title">Integration and Architecture</h4>
+                                <div class="schedule-meta-row">
+                                    <span>Enterprise System Architecture</span>
+                                    <span class="schedule-room-tag">🏛️ Lab 4</span>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <span class="schedule-time-badge">⏰ 2:30 PM - 4:00 PM</span>
+                                <h4 class="schedule-course-title">Integrative Programming</h4>
+                                <div class="schedule-meta-row">
+                                    <span>Cross-Platform Development</span>
+                                    <span class="schedule-room-tag">🏛️ Lab 1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Friday -->
+                    <div class="schedule-day-card sched-card-3" data-day="friday">
+                        <div class="tape-strip tape-corner-tr" aria-hidden="true"></div>
+                        <div class="schedule-day-header">
+                            <h3 class="schedule-day-title">Friday</h3>
+                            <span class="schedule-day-badge badge-green">Recovery Day</span>
+                        </div>
+                        <div class="schedule-items-list">
+                            <div class="schedule-item item-rest">
+                                <span class="schedule-time-badge time-badge-green">🌿 Whole Day</span>
+                                <h4 class="schedule-course-title">Rest, Recovery &amp; Creative Design</h4>
+                                <div class="schedule-meta-row">
+                                    <span>Art projects, skill building &amp; personal relaxation</span>
+                                    <span class="schedule-room-tag">🏡 Home Studio</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Angled Graphic Ticker Divider 7 -->
+        <div class="angled-ticker-divider tilt-left" aria-hidden="true">
+            <div class="ticker-track ticker-fast">
+                <span>📬 OPEN FOR COMMISSIONS &amp; COLLABS</span>
+                <span>⚡ EMAIL: MICKOJAMESAMOLO@GMAIL.COM</span>
+                <span>🔥 DULANGAN, DIGOS CITY</span>
+                <span>★ LET'S CREATE SOMETHING SICK</span>
+                <span>📬 OPEN FOR COMMISSIONS &amp; COLLABS</span>
+                <span>⚡ EMAIL: MICKOJAMESAMOLO@GMAIL.COM</span>
+                <span>🔥 DULANGAN, DIGOS CITY</span>
+                <span>★ LET'S CREATE SOMETHING SICK</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================
+             Get in Touch / Contact Section
+             =================================================================== -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">ISSUE 07 // TRANSMISSION DISPATCH</span>
+                    <h2 class="section-title">Get in <span class="text-highlight-pink">Touch</span> <span class="stamp-badge">CONNECT</span></h2>
+                    <p class="section-description">
+                        Have a project in mind, want to commission digital artwork, or just want to say hi? Send me a
+                        message!
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Cards -->
+                    <div class="contact-info-cards">
+                        <div class="contact-card">
+                            <div class="tape-strip tape-corner-tr" aria-hidden="true"></div>
+                            <div class="contact-card-icon">✉️</div>
+                            <div class="contact-card-content">
+                                <span class="contact-card-label">Direct Email</span>
+                                <a href="mailto:mickojamesamolo@gmail.com"
+                                    class="contact-card-value">mickojamesamolo@gmail.com</a>
+                                <button class="copy-btn copy-email-btn">📋 Copy Email</button>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="tape-strip tape-corner-tr hazard-tape" aria-hidden="true"></div>
+                            <div class="contact-card-icon">📍</div>
+                            <div class="contact-card-content">
+                                <span class="contact-card-label">Location</span>
+                                <span class="contact-card-value">Dulangan, Digos City, Davao del Sur</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="tape-strip tape-corner-tr" aria-hidden="true"></div>
+                            <div class="contact-card-icon">💼</div>
+                            <div class="contact-card-content">
+                                <span class="contact-card-label">Availability Status</span>
+                                <span class="contact-card-value status-active">🟢 Open for Commissions &amp; Dev Projects</span>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Links -->
+                        <div class="social-links-section">
+                            <span class="social-links-label">🔗 Find Me Online</span>
+                            <div class="social-links-grid">
+                                <a href="https://www.instagram.com/whs.micc/" target="_blank" rel="noopener noreferrer" class="social-link-item instagram" aria-label="Instagram: whs.micc">
+                                    <div class="social-icon">📸</div>
+                                    <div class="social-info">
+                                        <span class="social-handle">@whs.micc</span>
+                                        <span class="social-platform">Instagram</span>
+                                    </div>
+                                </a>
+                                <a href="https://www.instagram.com/_bakokang/" target="_blank" rel="noopener noreferrer" class="social-link-item instagram" aria-label="Instagram: _bakokang">
+                                    <div class="social-icon">📸</div>
+                                    <div class="social-info">
+                                        <span class="social-handle">@_bakokang</span>
+                                        <span class="social-platform">Instagram</span>
+                                    </div>
+                                </a>
+                                <a href="https://www.facebook.com/mickoph1" target="_blank" rel="noopener noreferrer" class="social-link-item facebook" aria-label="Facebook: mickoph1">
+                                    <div class="social-icon">👤</div>
+                                    <div class="social-info">
+                                        <span class="social-handle">Micko James Amolo</span>
+                                        <span class="social-platform">Facebook</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Card -->
+                    <div class="contact-form-card">
+                        <div class="tape-strip tape-center hazard-tape" aria-hidden="true"></div>
+                        <div class="form-badge-top">TRANSMISSION // TERMINAL</div>
+
+                        <form action="https://formspree.io/f/mppzlbql" method="POST" class="contact-form">
+                            <div class="form-group">
+                                <label for="fullname" class="form-label">Your Name</label>
+                                <input type="text" id="fullname" name="fullname" class="form-input"
+                                    placeholder="e.g. Alex Santos" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Your Email</label>
+                                <input type="email" id="email" name="email" class="form-input"
+                                    placeholder="e.g. alex@example.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Inquiry Subject</label>
+                                <select id="subject" name="subject" class="form-select" required>
+                                    <option value="" disabled selected>-- Select an option --</option>
+                                    <option value="art">🎨 Digital Art Commission</option>
+                                    <option value="graphic">📐 Graphic Design / PubMat Creation</option>
+                                    <option value="development">💻 Software / Web Development</option>
+                                    <option value="collab">🤝 Creative Collaboration</option>
+                                    <option value="other">👋 Just Saying Hello!</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">Your Message</label>
+                                <textarea id="message" name="message" class="form-textarea" rows="4"
+                                    placeholder="Tell me about your project, idea, or request..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary punk-btn-submit" style="width: 100%;">
+                                🚀 Send Transmission
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================
+         Lightbox Modal (Full Artwork Viewer)
+         =================================================================== -->
+    <div class="lightbox-modal" aria-hidden="true">
+        <div class="lightbox-content">
+            <button class="lightbox-close" aria-label="Close Lightbox" title="Close Artwork View">✕</button>
+            <div class="lightbox-img-wrap">
+                <img src="" alt="Full Artwork Preview" class="lightbox-img">
+            </div>
+            <div class="lightbox-caption">
+                <h3 class="lightbox-title"></h3>
+                <p class="lightbox-desc"></p>
+                <p class="lightbox-tools"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         Project Showcase Modal (System Preview & Info)
+         =================================================================== -->
+    <div class="project-modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+        <div class="project-modal-container">
+            <div class="project-modal-header">
+                <div class="project-modal-heading-wrap">
+                    <span class="project-modal-badge" id="projectModalBadge">SYSTEM</span>
+                    <h3 class="project-modal-title" id="projectModalTitle">Project Name</h3>
+                </div>
+                <button type="button" class="project-modal-close" id="projectModalClose" aria-label="Close Project Preview">✕</button>
+            </div>
+
+            <div class="project-modal-body" id="projectModalBody">
+                <!-- Populated dynamically by js/script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         Interactive Digital Resume Modal
+         =================================================================== -->
+    <div class="resume-modal" aria-hidden="true">
+        <div class="resume-modal-container">
+            <div class="resume-modal-header">
+                <h3>Micko James Amolo — Digital Resume</h3>
+                <div class="resume-actions-top">
+                    <button class="btn btn-secondary btn-sm print-resume-btn">🖨️ Print</button>
+                    <a href="media/Micko_Resume.pdf" download class="btn btn-primary btn-sm">⬇️ Download PDF</a>
+                    <button class="resume-modal-close" aria-label="Close Resume">✕</button>
+                </div>
+            </div>
+
+            <div class="resume-preview-sheet">
+                <div class="resume-sheet-header resume-pdf-banner">
+                    <img src="images/me/1.jpg" alt="Micko James A. Amolo" class="resume-pdf-avatar">
+                    <div class="resume-pdf-head-info">
+                        <h4 class="resume-sheet-name">MICKO JAMES A. AMOLO</h4>
+                        <p class="resume-sheet-tagline">Administrative &amp; Data Entry Assistant</p>
+                        <hr class="resume-pdf-head-rule">
+                        <p class="resume-sheet-meta">+639937178689 | mickojamesamolo@gmail.com | Digos City, Davao del Sur</p>
+                    </div>
+                </div>
+
+                <div class="resume-pdf-body">
+                    <div class="resume-sheet-section">
+                        <div class="resume-pdf-heading-row">
+                            <h5 class="resume-pdf-section-title">ABOUT ME</h5>
+                            <span class="resume-pdf-line"></span>
+                        </div>
+                        <p class="resume-pdf-about">
+                            I'm a detail-oriented and reliable Virtual Assistant with experience in administrative support, lead research, and data entry. I've worked on organizing data, researching leads and properties, managing spreadsheets, and keeping records accurate and up to date. I'm comfortable using tools like Microsoft Excel, Google Sheets, LinkedIn Sales Navigator, Zillow, and Redfin. As an Information Technology student, I'm always eager to learn new skills and take on new challenges.
+                        </p>
+                    </div>
+
+                    <div class="resume-sheet-section">
+                        <div class="resume-pdf-heading-row">
+                            <h5 class="resume-pdf-section-title">EDUCATION</h5>
+                            <span class="resume-pdf-line"></span>
+                        </div>
+                        <div class="resume-pdf-timeline">
+                            <div class="resume-pdf-row">
+                                <span class="resume-pdf-date">2021 - 2024</span>
+                                <span class="resume-pdf-item">• <strong>RUPARAN NATIONAL HIGH SCHOOL | JUNIOR HIGH SCHOOL</strong></span>
+                            </div>
+                            <div class="resume-pdf-row">
+                                <span class="resume-pdf-date">2021 - 2024</span>
+                                <span class="resume-pdf-item">• <strong>RUPARAN NATIONAL HIGH SCHOOL | GENERAL ACADEMIC STRAND</strong></span>
+                            </div>
+                            <div class="resume-pdf-row">
+                                <span class="resume-pdf-date">2024 - PRESENT</span>
+                                <span class="resume-pdf-item">• <strong>DAVAO DEL SUR STATE COLLEGE | BS INFORMATION TECHNOLOGY</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resume-sheet-section">
+                        <div class="resume-pdf-heading-row">
+                            <h5 class="resume-pdf-section-title">WORK EXPERIENCE</h5>
+                            <span class="resume-pdf-line"></span>
+                        </div>
+                        <div class="resume-pdf-exp-list">
+                            <div class="resume-pdf-exp-row">
+                                <div class="resume-pdf-date">2022 - 2024</div>
+                                <div class="resume-pdf-exp-content">
+                                    <h5>KAEZO DELIVERY SERVICES</h5>
+                                    <ul>
+                                        <li>Maintained and updated customer and delivery records.</li>
+                                        <li>Entered and organized business data using spreadsheets.</li>
+                                        <li>Assisted with scheduling and coordinating deliveries.</li>
+                                        <li>Responded to customer inquiries through chat and phone.</li>
+                                        <li>Managed digital files and business documents.</li>
+                                        <li>Helped prepare reports and track daily transactions.</li>
+                                        <li>Performed general administrative and clerical tasks.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="resume-pdf-exp-row">
+                                <div class="resume-pdf-date">2024 - 2025</div>
+                                <div class="resume-pdf-exp-content">
+                                    <h5>VIRVELL | LEAD RESEARCHER (PART-TIME)</h5>
+                                    <ul>
+                                        <li>Conduct B2B lead research using LinkedIn Sales Navigator.</li>
+                                        <li>Identify decision-makers, including Heads of Talent Acquisition, Directors, and VPs. Collect and verify contact information, including work emails and direct phone numbers.</li>
+                                        <li>Maintain accurate lead databases in Google Sheets.</li>
+                                        <li>Research company information such as industry, company size, and hiring activity. Analyze prospect fit and document qualification notes.</li>
+                                        <li>Organize and manage lead data with a high level of accuracy.</li>
+                                        <li>Meet daily lead generation and data quality targets.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="resume-pdf-exp-row">
+                                <div class="resume-pdf-date">2025 - March 2026</div>
+                                <div class="resume-pdf-exp-content">
+                                    <h5>PATTERSON RESTORATION LLC (REMOTE) | REAL ESTATE RESEARCH &amp; DATA ENTRY ASSISTANT</h5>
+                                    <ul>
+                                        <li>Conducted daily research to identify off-market and fixer-upper properties in targeted markets.</li>
+                                        <li>Sourced property listings using Zillow, Redfin, Craigslist, Facebook Marketplace, and Facebook investment groups.</li>
+                                        <li>Identified newly listed investment opportunities based on predefined search criteria and keywords.</li>
+                                        <li>Entered and maintained accurate property information in Microsoft Excel acquisition dashboards.</li>
+                                        <li>Verified listing details, including pricing, location, property condition, and availability. Organized and updated property databases to support real estate acquisition efforts.</li>
+                                        <li>Ensured data accuracy and completed daily research assignments within deadlines.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resume-sheet-section">
+                        <div class="resume-pdf-heading-row">
+                            <h5 class="resume-pdf-section-title">SKILLS</h5>
+                            <span class="resume-pdf-line"></span>
+                        </div>
+                        <div class="resume-pdf-two-col">
+                            <ul>
+                                <li>Administrative Support</li>
+                                <li>Data Entry</li>
+                                <li>Lead Generation</li>
+                                <li>Online Research</li>
+                                <li>Microsoft Excel</li>
+                                <li>Google Workspace</li>
+                            </ul>
+                            <ul>
+                                <li>LinkedIn</li>
+                                <li>Sales Navigator</li>
+                                <li>CRM &amp; Database Management</li>
+                                <li>Email &amp; Calendar Management</li>
+                                <li>Attention to Detail</li>
+                                <li>Time Management</li>
+                                <li>Communication</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="resume-sheet-section">
+                        <div class="resume-pdf-heading-row">
+                            <h5 class="resume-pdf-section-title">CORE COMPETENCIES</h5>
+                            <span class="resume-pdf-line"></span>
+                        </div>
+                        <div class="resume-pdf-two-col">
+                            <ul>
+                                <li>Administrative Support</li>
+                                <li>Data Entry</li>
+                                <li>Lead Generation</li>
+                                <li>Online Research</li>
+                                <li>Data Management</li>
+                            </ul>
+                            <ul>
+                                <li>Email Management</li>
+                                <li>Calendar Management</li>
+                                <li>Microsoft Excel</li>
+                                <li>Google Workspace</li>
+                                <li>CRM &amp; Database Management</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="resume-sheet-section">
+                        <div class="resume-pdf-heading-row">
+                            <h5 class="resume-pdf-section-title">TOOLS USED</h5>
+                            <span class="resume-pdf-line"></span>
+                        </div>
+                        <ul class="resume-pdf-single-list">
+                            <li>Microsoft Excel</li>
+                            <li>Microsoft Word</li>
+                            <li>Microsoft Outlook</li>
+                            <li>Google Docs, Sheets, Drive, and Gmail</li>
+                            <li>LinkedIn Sales Navigator</li>
+                            <li>Greenhouse/Zillow/Redfin/Craigslist/Facebook Marketplace Canva (Basic)</li>
+                            <li>Slack</li>
+                            <li>Notion &amp; Click-Up</li>
+                            <li>Jobber / Booking Koala</li>
+                            <li>Gohighlevel &amp; Hubspot</li>
+                            <li>Apollo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         Owner Login Modal & Owner Studio CMS Modal
+         =================================================================== -->
+    <div class="owner-auth-modal" id="ownerAuthModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ownerAuthTitle">
+        <div class="owner-auth-card">
+            <div class="owner-auth-header">
+                <span class="owner-auth-badge">OWNER ACCESS</span>
+                <h3 id="ownerAuthTitle">Portfolio Owner Login</h3>
+                <button type="button" class="owner-modal-close" id="ownerAuthClose" aria-label="Close Login">✕</button>
+            </div>
+            <form id="ownerAuthForm" class="owner-auth-form">
+                <p class="owner-auth-hint">
+                    Sign in to add pictures, update projects, edit portfolio text, or manage your content without editing code.
+                </p>
+                <div class="owner-form-group">
+                    <label for="ownerPasscodeInput" class="owner-label">Owner Passcode</label>
+                    <input type="password" id="ownerPasscodeInput" class="owner-input" placeholder="Enter your passcode" required autocomplete="current-password">
+                </div>
+                <p class="owner-auth-error" id="ownerAuthError" hidden></p>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">🔓 Unlock Owner Studio</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="owner-studio-modal" id="ownerStudioModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ownerStudioTitle">
+        <div class="owner-studio-container">
+            <div class="owner-studio-header">
+                <div class="owner-studio-brand">
+                    <span class="owner-studio-pill">⚡ OWNER STUDIO</span>
+                    <h3 id="ownerStudioTitle">Portfolio Content Manager</h3>
+                </div>
+                <div class="owner-studio-actions-top">
+                    <button type="button" class="owner-studio-btn-sm" id="ownerLogoutBtn" title="Lock &amp; Log Out">🔒 Lock Studio</button>
+                    <button type="button" class="owner-modal-close" id="ownerStudioClose" aria-label="Close Owner Studio">✕</button>
+                </div>
+            </div>
+
+            <div class="owner-studio-tabs" role="tablist">
+                <button type="button" class="owner-tab-btn active" data-tab="artworks">🎨 Portfolio Pictures</button>
+                <button type="button" class="owner-tab-btn" data-tab="projects">💻 Dev Projects</button>
+                <button type="button" class="owner-tab-btn" data-tab="videos">🎬 Video Reel</button>
+                <button type="button" class="owner-tab-btn" data-tab="profile">👤 Profile &amp; Text</button>
+                <button type="button" class="owner-tab-btn" data-tab="contacts">📬 Contacts</button>
+                <button type="button" class="owner-tab-btn" data-tab="backup">⚙️ Backup &amp; Security</button>
+            </div>
+
+            <div class="owner-studio-body" id="ownerStudioBody">
+                <!-- Populated dynamically by js/owner-studio.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Owner Studio Quick-Open Pill (Visible only when logged in) -->
+    <button type="button" class="owner-floating-pill" id="ownerFloatingPill" hidden title="Open Owner Studio (Ctrl+Shift+M)">
+        ⚡ OWNER STUDIO
+    </button>
+
+    <!-- Floating Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to Top of Page" title="Back to Top">
+        ↑
+    </button>
+
+    <!-- ===================================================================
+         Site Footer
+         =================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="brand-logo" style="margin-bottom: 15px;">
+                        <div class="logo-badge">M</div>
+                        <span class="brand-name">MICKO JAMES AMOLO</span>
+                    </div>
+                    <p>
+                        IT Student &amp; Digital Artist dedicated to creating meaningful software applications and
+                        captivating digital artwork from Digos City, Davao del Sur.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Navigation</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="#about">About &amp; Personality</a></li>
+                        <li><a href="#skills">Skills Matrix</a></li>
+                        <li><a href="#projects">Development Projects</a></li>
+                        <li><a href="#portfolio">Digital Art Portfolio</a></li>
+                        <li><a href="#schedule">Academic Schedule</a></li>
+                        <li><a href="#contact">Contact &amp; Commissions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect With Me</h4>
+                    <p>
+                        <strong>Email:</strong><br>
+                        <a href="mailto:mickojamesamolo@gmail.com">mickojamesamolo@gmail.com</a>
+                    </p>
+                    <div class="footer-social-links">
+                        <a href="https://www.instagram.com/whs.micc/" target="_blank" rel="noopener noreferrer" class="footer-social-item" aria-label="Instagram whs.micc">
+                            <span class="footer-social-icon">📸</span> @whs.micc
+                        </a>
+                        <a href="https://www.instagram.com/_bakokang/" target="_blank" rel="noopener noreferrer" class="footer-social-item" aria-label="Instagram _bakokang">
+                            <span class="footer-social-icon">📸</span> @_bakokang
+                        </a>
+                        <a href="https://www.facebook.com/mickoph1" target="_blank" rel="noopener noreferrer" class="footer-social-item facebook" aria-label="Facebook mickoph1">
+                            <span class="footer-social-icon">👤</span> Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Micko James Amolo. All Rights Reserved.</p>
+                <p>Designed &amp; Coded with ⚡ PUNK MOTION &amp; 🎨 PASSION • <button type="button" class="owner-footer-link" id="ownerFooterTrigger">🔒 Owner Login</button></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Bundle -->
+    <script src="js/script.js"></script>
+    <script src="js/owner-studio.js"></script>
+</body>
+
+</html>
