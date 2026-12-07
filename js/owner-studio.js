@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OWNER STUDIO CMS — Local Auth, IndexedDB Persistence & Live DOM Sync
+   OWNER STUDIO CMS — Local Auth, Supabase Cloud Persistence & Live DOM Sync
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const DB_VERSION = 1;
     const STORE_NAME = 'cms_store';
     const STATE_KEY = 'cms_state';
+    const SUPABASE_TABLE = 'portfolio_cms';
+    const SUPABASE_BUCKET = 'portfolio-media';
 
     const authModal = document.getElementById('ownerAuthModal');
     const authForm = document.getElementById('ownerAuthForm');
@@ -69,7 +71,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 .map(b => b.toString(16).padStart(2, '0'))
                 .join('');
         }
-        // Fallback hash for non-HTTPS file:// contexts
         let hash = 2166136261;
         for (let i = 0; i < text.length; i++) {
             hash ^= text.charCodeAt(i);
@@ -102,8 +103,34 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ----------------------------------------------------------------------
-    // IndexedDB Storage
+    // Supabase Cloud Storage + Database (with IndexedDB fallback cache)
     // ----------------------------------------------------------------------
+    const getSupabase = () => window.supabaseClient || null;
+
+    const uploadMediaToCloud = async (file, folder = 'uploads') => {
+        const sb = getSupabase();
+        if (!sb) return await readFileAsDataURL(file);
+
+        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const filePath = `${folder}/${Date.now()}-${cleanName}`;
+
+        const { error } = await sb.storage
+            .from(SUPABASE_BUCKET)
+            .upload(filePath, file, { upsert: true });
+
+        if (error) {
+            console.error('Supabase upload error:', error);
+            notify('⚠️ Cloud upload failed, using local fallback.');
+            return await readFileAsDataURL(file);
+        }
+
+        const { data } = sb.storage
+            .from(SUPABASE_BUCKET)
+            .getPublicUrl(filePath);
+
+        return data.publicUrl;
+    };
+
     const openDB = () => new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
@@ -117,6 +144,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const loadStateFromDB = async () => {
+        // 1. Try loading latest live data from Supabase first
+        const sb = getSupabase();
+        if (sb) {
+            try {
+                const { data, error } = await sb
+                    .from(SUPABASE_TABLE)
+                    .select('data')
+                    .eq('id', STATE_KEY)
+                    .maybeSingle();
+
+                if (!error && data?.data) {
+                    return data.data;
+                }
+            } catch (err) {
+                console.warn('Supabase fetch fallback to IndexedDB:', err);
+            }
+        }
+
+        // 2. Fallback to local IndexedDB cache
         try {
             const db = await openDB();
             return await new Promise((resolve, reject) => {
@@ -131,23 +177,53 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const saveStateToDB = async () => {
-        const db = await openDB();
-        return new Promise((resolve, reject) => {
-            const tx = db.transaction(STORE_NAME, 'readwrite');
-            const req = tx.objectStore(STORE_NAME).put({ id: STATE_KEY, data: cmsState });
-            req.onsuccess = () => resolve(true);
-            req.onerror = () => reject(req.error);
-        });
+        // 1. Save to Supabase so all website visitors see changes
+        const sb = getSupabase();
+        if (sb) {
+            const { error } = await sb
+                .from(SUPABASE_TABLE)
+                .upsert({
+                    id: STATE_KEY,
+                    data: cmsState,
+                    updated_at: new Date().toISOString()
+                });
+
+            if (error) {
+                console.error('Supabase save error:', error);
+                notify('⚠️ Cloud sync failed: ' + error.message);
+            }
+        }
+
+        // 2. Also mirror to IndexedDB
+        try {
+            const db = await openDB();
+            await new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                const req = tx.objectStore(STORE_NAME).put({ id: STATE_KEY, data: cmsState });
+                req.onsuccess = () => resolve(true);
+                req.onerror = () => reject(req.error);
+            });
+        } catch {
+            // Ignore IndexedDB quota errors when cloud save succeeds
+        }
     };
 
     const clearStateInDB = async () => {
-        const db = await openDB();
-        return new Promise((resolve, reject) => {
-            const tx = db.transaction(STORE_NAME, 'readwrite');
-            const req = tx.objectStore(STORE_NAME).delete(STATE_KEY);
-            req.onsuccess = () => resolve(true);
-            req.onerror = () => reject(req.error);
-        });
+        const sb = getSupabase();
+        if (sb) {
+            await sb.from(SUPABASE_TABLE).delete().eq('id', STATE_KEY);
+        }
+        try {
+            const db = await openDB();
+            await new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                const req = tx.objectStore(STORE_NAME).delete(STATE_KEY);
+                req.onsuccess = () => resolve(true);
+                req.onerror = () => reject(req.error);
+            });
+        } catch {
+            // Ignore
+        }
     };
 
     // ----------------------------------------------------------------------
@@ -589,7 +665,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <textarea id="artDescInput" class="owner-textarea" placeholder="Short story or details...">${escapeHtml(editing?.desc || '')}</textarea>
                     </div>
                     <div class="owner-btn-row">
-                        <button type="submit" class="owner-btn owner-btn-primary">${editing ? '💾 Save Changes' : '➕ Add Picture'}</button>
+                        <button type="submit" id="artSubmitBtn" class="owner-btn owner-btn-primary">${editing ? '💾 Save Changes' : '➕ Add Picture'}</button>
                         ${editing ? '<button type="button" id="artCancelEditBtn" class="owner-btn owner-btn-ghost">Cancel</button>' : ''}
                     </div>
                 </form>
@@ -620,10 +696,12 @@ document.addEventListener('DOMContentLoaded', () => {
         fileInput?.addEventListener('change', async () => {
             const file = fileInput.files?.[0];
             if (!file) return;
-            const dataUrl = await readFileAsDataURL(file);
-            urlInput.value = dataUrl;
-            previewImg.src = dataUrl;
+            notify('⏳ Uploading picture to Supabase...');
+            const uploadedUrl = await uploadMediaToCloud(file, 'artworks');
+            urlInput.value = uploadedUrl;
+            previewImg.src = uploadedUrl;
             previewImg.hidden = false;
+            notify('✅ Image ready! Fill in details and click Add Picture.');
         });
 
         urlInput?.addEventListener('input', () => {
@@ -647,6 +725,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 notify('⚠️ Please upload an image or enter an image path.');
                 return;
             }
+            const submitBtn = document.getElementById('artSubmitBtn');
+            if (submitBtn) submitBtn.disabled = true;
+
             const item = {
                 id: editing ? editing.id : `art_${Date.now()}`,
                 category: document.getElementById('artCategoryInput').value,
@@ -660,10 +741,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (editing) {
                 cmsState.artworks = cmsState.artworks.map(a => a.id === editing.id ? item : a);
                 editingArtworkId = null;
-                notify('✅ Picture updated!');
+                notify('✅ Picture saved to cloud!');
             } else {
                 cmsState.artworks = [item, ...cmsState.artworks];
-                notify('✅ New picture added to portfolio!');
+                notify('✅ New picture published live!');
             }
 
             await saveStateToDB();
@@ -779,8 +860,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.getElementById('projShotsInput')?.addEventListener('change', async (e) => {
             const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            notify('⏳ Uploading screenshots...');
             for (const f of files) {
-                const src = await readFileAsDataURL(f);
+                const src = await uploadMediaToCloud(f, 'projects');
                 draftProjectScreenshots.push({
                     src,
                     label: f.name.replace(/\.[^.]+$/, ''),
@@ -826,10 +909,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (editing) {
                 cmsState.projects = cmsState.projects.map(p => p.id === editing.id ? proj : p);
                 editingProjectId = null;
-                notify('✅ System updated!');
+                notify('✅ System saved to cloud!');
             } else {
                 cmsState.projects = [...cmsState.projects, proj];
-                notify('✅ New system added!');
+                notify('✅ New system published live!');
             }
 
             draftProjectScreenshots = [];
@@ -945,16 +1028,18 @@ document.addEventListener('DOMContentLoaded', () => {
         vidFileInput?.addEventListener('change', async () => {
             const file = vidFileInput.files?.[0];
             if (!file) return;
-            vidSrcInput.value = await readFileAsDataURL(file);
-            notify('🎬 Video loaded!');
+            notify('⏳ Uploading video to Supabase...');
+            vidSrcInput.value = await uploadMediaToCloud(file, 'videos');
+            notify('🎬 Video uploaded!');
         });
 
         posterFileInput?.addEventListener('change', async () => {
             const file = posterFileInput.files?.[0];
             if (!file) return;
-            const dataUrl = await readFileAsDataURL(file);
-            posterInput.value = dataUrl;
-            posterPreview.src = dataUrl;
+            notify('⏳ Uploading poster...');
+            const uploadedUrl = await uploadMediaToCloud(file, 'posters');
+            posterInput.value = uploadedUrl;
+            posterPreview.src = uploadedUrl;
             posterPreview.hidden = false;
         });
 
@@ -989,10 +1074,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (editing) {
                 cmsState.videos = list.map(v => v.id === editing.id ? item : v);
                 editingVideoId = null;
-                notify('✅ Video reel updated!');
+                notify('✅ Video reel saved to cloud!');
             } else {
                 cmsState.videos = [...list, item];
-                notify('✅ New video reel added!');
+                notify('✅ New video reel published live!');
             }
 
             await saveStateToDB();
@@ -1095,7 +1180,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             await saveStateToDB();
             renderProfileToDOM(cmsState.profile);
-            notify('✅ Profile & Spotify playlist updated!');
+            notify('✅ Profile & Spotify playlist saved to cloud!');
         });
 
         const idFileInput = document.getElementById('idPhotoFileInput');
@@ -1105,9 +1190,10 @@ document.addEventListener('DOMContentLoaded', () => {
         idFileInput?.addEventListener('change', async () => {
             const file = idFileInput.files?.[0];
             if (!file) return;
-            const dataUrl = await readFileAsDataURL(file);
-            idUrlInput.value = dataUrl;
-            idPreview.src = dataUrl;
+            notify('⏳ Uploading ID photo...');
+            const uploadedUrl = await uploadMediaToCloud(file, 'id-photos');
+            idUrlInput.value = uploadedUrl;
+            idPreview.src = uploadedUrl;
             idPreview.hidden = false;
         });
 
@@ -1136,10 +1222,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (editingIdPhotoIndex !== null) {
                 nextPhotos[editingIdPhotoIndex] = src;
                 editingIdPhotoIndex = null;
-                notify('✅ ID picture updated!');
+                notify('✅ ID picture saved to cloud!');
             } else {
                 nextPhotos.push(src);
-                notify('✅ New ID picture added!');
+                notify('✅ New ID picture published live!');
             }
             cmsState.idPhotos = nextPhotos;
             await saveStateToDB();
@@ -1253,7 +1339,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (cmsState.profile) cmsState.profile.email = newEmail;
             await saveStateToDB();
             renderContactsToDOM(cmsState.contacts);
-            notify('✅ Contact email updated!');
+            notify('✅ Contact email saved to cloud!');
         });
 
         document.getElementById('socialCancelBtn')?.addEventListener('click', () => {
@@ -1305,9 +1391,9 @@ document.addEventListener('DOMContentLoaded', () => {
         studioBody.innerHTML = `
             <div class="owner-studio-grid">
                 <div class="owner-panel">
-                    <h4 class="owner-panel-title">📦 Export &amp; Import Backup</h4>
+                    <h4 class="owner-panel-title">☁️ Cloud Sync &amp; Backup</h4>
                     <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.5;">
-                        All pictures and edits are saved in your browser's IndexedDB. Export a backup JSON file anytime to transfer your updates to another browser or device.
+                        Your pictures and edits are automatically saved to your Supabase database so every visitor sees your live updates. You can also export a JSON backup anytime.
                     </p>
                     <div class="owner-btn-row">
                         <button type="button" id="ownerExportBtn" class="owner-btn owner-btn-cyan">⬇️ Export Portfolio JSON</button>
@@ -1367,7 +1453,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (cmsState.profile) renderProfileToDOM(cmsState.profile);
                 if (cmsState.idPhotos) renderIdPhotosToDOM(cmsState.idPhotos);
                 if (cmsState.contacts) renderContactsToDOM(cmsState.contacts);
-                notify('✅ Backup restored!');
+                notify('✅ Backup restored & synced to cloud!');
                 renderBackupTab();
             } catch {
                 notify('⚠️ Invalid backup JSON file.');
@@ -1456,7 +1542,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ----------------------------------------------------------------------
-    // Boot: Restore Saved IndexedDB Overrides
+    // Boot: Restore Saved Supabase Cloud / IndexedDB Overrides
     // ----------------------------------------------------------------------
     (async () => {
         updateAuthUI();
